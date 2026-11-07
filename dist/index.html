@@ -18,7 +18,7 @@
         <div class="hero-copy">
           <p class="eyebrow">CONTENT INTELLIGENCE, WITHOUT THE FORTUNE-TELLING</p>
           <h1>Your last post already knows what you should create <em>next.</em></h1>
-          <p class="hero-lede">FeedForward turns post links—and optional performance data—into three ranked content experiments, each with a hook, storyboard, CTA and definition of success.</p>
+          <p class="hero-lede">FeedForward turns post links or Insights screenshots into three ranked content experiments, each with a hook, storyboard, CTA and definition of success.</p>
           <div class="hero-actions">
             <button class="button button-primary" data-action="start">Analyze my posts <span>↘</span></button>
           </div>
@@ -77,14 +77,14 @@
         </details>
 
         <div class="posts-toolbar">
-          <div><h3>Recent posts</h3><p>Paste 3–10 links. Everything else is optional.</p></div>
+          <div><h3>Recent posts</h3><p>Add 1–10 posts by link or Insights screenshots. Three or more reveals stronger patterns.</p></div>
           <div class="toolbar-actions"><button class="text-button" data-action="sample">View Sundos’s finished demo</button><button class="button button-small" id="add-post">+ Add post</button></div>
         </div>
 
         <div id="post-list" class="post-list" aria-live="polite"></div>
         <div id="form-message" class="form-message" role="alert" hidden></div>
         <div class="analyze-bar">
-          <div><span class="mono" id="post-count">0 LINKS READY</span><p>Links create a creative scan. Optional Insights unlock performance analysis.</p></div>
+          <div><span class="mono" id="post-count">0 SOURCES READY</span><p>Screenshots are read locally. Review any extracted values before analyzing.</p></div>
           <button class="button button-primary button-analyze" id="analyze-button">Analyze the posts <span>↗</span></button>
         </div>
       </section>
@@ -129,7 +129,18 @@
           <div class="field-group field-link"><label>Post link</label><input data-field="url" type="url" inputmode="url" placeholder="Paste an Instagram, TikTok or YouTube post link" /></div>
           <a class="post-open-link" href="#" target="_blank" rel="noreferrer" hidden>Open post ↗</a>
         </div>
-        <div class="link-meta"><p class="link-note">FeedForward detects the platform and format from the link.</p><span class="link-detection mono" data-link-detection>WAITING FOR LINK</span></div>
+        <div class="link-meta"><p class="link-note">FeedForward detects the platform and format from the link.</p><span class="link-detection mono" data-link-detection>WAITING FOR SOURCE</span></div>
+        <div class="source-divider"><span>or</span></div>
+        <label class="insights-upload">
+          <input data-screenshot type="file" accept="image/png,image/jpeg,image/webp" multiple />
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <span><strong>Upload Insights screenshots</strong><small>Up to 5 PNG, JPG or WebP images for this post · best with English Insights</small></span>
+        </label>
+        <div class="screenshot-state" data-screenshot-state hidden>
+          <div class="screenshot-preview" data-screenshot-preview></div>
+          <div class="screenshot-copy"><strong data-ocr-title>Reading screenshot…</strong><p data-ocr-status>Preparing local analysis.</p><button type="button" class="clear-screenshots">Remove screenshots</button></div>
+        </div>
+        <p class="privacy-note">Processed locally in this browser. Your screenshots are not uploaded or saved.</p>
         <details class="optional-context">
           <summary><span>Add details &amp; Insights <em>optional</em></span><small>For more specific, performance-backed recommendations</small></summary>
           <div class="optional-inputs">
@@ -152,6 +163,7 @@
         </details>
       </article>
     </template>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" defer></script>
     <script src="./app.js" defer></script>
   </body>
 </html>
