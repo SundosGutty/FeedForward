@@ -31,16 +31,29 @@
           <div class="trust-row"><span>No login</span><span>No fake predictions</span><span>Data stays in this browser</span></div>
         </div>
 
-        <div class="hero-visual" aria-label="Example performance diagnosis">
-          <div class="signal-card signal-card-back"><span class="mono">SIGNAL 03</span><strong>EMOTION ≠ UTILITY</strong></div>
-          <div class="signal-card signal-card-mid"><span class="mono">SIGNAL 02</span><strong>94% DISCOVERY</strong><small>but follower growth stayed flat</small></div>
-          <div class="signal-card signal-card-front">
+        <div class="hero-visual" id="signal-deck" aria-label="Interactive performance diagnosis cards">
+          <p class="deck-hint mono">HOVER A CARD → RESHUFFLE THE SIGNALS</p>
+          <article class="signal-card signal-lime pos-back" tabindex="0" data-signal-card>
+            <div class="signal-topline"><span class="mono">CLEAREST CONTENT LEAK</span><span class="signal-rank">03</span></div>
+            <div class="signal-metric">0.7%</div>
+            <p>Utility rate on a broad, emotional travel carousel.</p>
+            <div class="mini-bars" aria-hidden="true"><i style="--value:19%"></i><i style="--value:11%"></i><i style="--value:8%"></i><i style="--value:3%"></i></div>
+            <div class="signal-verdict"><span>→</span> Turn emotion into a decision</div>
+          </article>
+          <article class="signal-card signal-violet pos-mid" tabindex="0" data-signal-card>
+            <div class="signal-topline"><span class="mono">DISCOVERY SIGNAL</span><span class="signal-rank">02</span></div>
+            <div class="signal-metric">90.9%</div>
+            <p>Non-follower reach on a practical destination guide.</p>
+            <div class="mini-bars" aria-hidden="true"><i style="--value:90%"></i><i style="--value:67%"></i><i style="--value:38%"></i><i style="--value:23%"></i></div>
+            <div class="signal-verdict"><span>→</span> Keep the useful framing</div>
+          </article>
+          <article class="signal-card signal-white pos-front" tabindex="0" data-signal-card>
             <div class="signal-topline"><span class="mono">STRONGEST REPEATABLE SIGNAL</span><span class="signal-rank">01</span></div>
             <div class="signal-metric">7.1%</div>
             <p>Save + share rate on a practical booking carousel.</p>
             <div class="mini-bars" aria-hidden="true"><i style="--value:92%"></i><i style="--value:70%"></i><i style="--value:37%"></i><i style="--value:18%"></i></div>
             <div class="signal-verdict"><span>→</span> Scale decision-led utility</div>
-          </div>
+          </article>
         </div>
       </section>
 
@@ -67,7 +80,7 @@
         </div>
 
         <div class="posts-toolbar">
-          <div><h3>Recent posts</h3><p>Add 3–10 posts from the same platform. Blank metrics remain unknown.</p></div>
+          <div><h3>Recent posts</h3><p>Paste 3–10 post links, then add the private Insights numbers the link cannot reveal.</p></div>
           <div class="toolbar-actions"><button class="text-button" data-action="sample">Load real sample</button><button class="button button-small" id="add-post">+ Add post</button></div>
         </div>
 
@@ -87,6 +100,13 @@
           <button class="text-button" id="edit-data">← Edit the data</button>
         </div>
         <div id="experiment-list" class="experiment-list"></div>
+        <section id="inspiration-section" class="inspiration-section" aria-labelledby="inspiration-title">
+          <div class="inspiration-heading">
+            <div><p class="eyebrow">TAKE INSPO FROM</p><h2 id="inspiration-title">Study the structure. Keep your voice.</h2></div>
+            <p id="inspiration-summary">Creator references chosen to match the niche and the experiments above.</p>
+          </div>
+          <div id="inspiration-grid" class="inspiration-grid"></div>
+        </section>
         <aside class="method-card">
           <div><span class="mono">HOW THIS MVP THINKS</span><h3>Transparent by design.</h3></div>
           <p>FeedForward compares utility, follow conversion, discovery and watch ratios, then ranks the strongest signal, the biggest leak and the clearest contrast. It uses medians where possible so one viral post does not become the entire strategy. It never predicts virality.</p>
@@ -108,11 +128,19 @@
     <template id="post-template">
       <article class="post-card">
         <div class="post-card-head"><div><span class="post-number mono">POST 01</span><span class="post-health">Waiting for data</span></div><button class="icon-button remove-post" aria-label="Remove post">×</button></div>
-        <div class="post-primary-grid">
-          <div class="field-group field-title"><label>Topic / title *</label><input data-field="topic" type="text" placeholder="What was the post about?" /></div>
-          <div class="field-group"><label>Format *</label><select data-field="format"><option>Reel</option><option>Carousel</option><option>Static post</option><option>TikTok</option><option>Short</option></select></div>
-          <div class="field-group field-hook"><label>Opening hook</label><input data-field="hook" type="text" placeholder="The first line or cover promise" /></div>
+        <div class="post-link-row">
+          <div class="field-group field-link"><label>Post link</label><input data-field="url" type="url" inputmode="url" placeholder="Paste an Instagram, TikTok or YouTube post link" /></div>
+          <a class="post-open-link" href="#" target="_blank" rel="noreferrer" hidden>Open post ↗</a>
         </div>
+        <p class="link-note">The link keeps the source attached and detects the platform. Add creative context only when you want more specific hooks.</p>
+        <details class="optional-context">
+          <summary>Add optional creative context</summary>
+          <div class="post-primary-grid">
+            <div class="field-group field-title"><label>Topic / title</label><input data-field="topic" type="text" placeholder="e.g. Booking workaround" /></div>
+            <div class="field-group"><label>Format</label><select data-field="format"><option>Reel</option><option>Carousel</option><option>Static post</option><option>TikTok</option><option>Short</option></select></div>
+            <div class="field-group field-hook"><label>Opening hook</label><input data-field="hook" type="text" placeholder="The first line or cover promise" /></div>
+          </div>
+        </details>
         <div class="metric-grid">
           <div class="field-group"><label>Reach / views *</label><input data-field="reach" type="number" min="1" step="1" placeholder="0" /></div>
           <div class="field-group"><label>Non-follower %</label><div class="input-suffix"><input data-field="nonFollower" type="number" min="0" max="100" step="0.1" placeholder="—" /><span>%</span></div></div>
