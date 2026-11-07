@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="FeedForward turns content performance into three evidence-backed experiments." />
+    <meta name="theme-color" content="#f4f0e8" />
+    <title>FeedForward — Your last post knows what to create next</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="FeedForward home"><span class="brand-mark">↗</span><span>FeedForward</span></a>
+      <div class="header-meta"><span class="status-dot"></span>Evidence → experiment</div>
+    </header>
+
+    <main id="top">
+      <section class="hero section-shell">
+        <div class="hero-copy">
+          <p class="eyebrow">CONTENT INTELLIGENCE, WITHOUT THE FORTUNE-TELLING</p>
+          <h1>Your last post already knows what you should create <em>next.</em></h1>
+          <p class="hero-lede">FeedForward turns real performance data into three ranked content experiments—with the insight, hook, storyboard, CTA and definition of success already attached.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" data-action="start">Analyze my posts <span>↘</span></button>
+            <button class="button button-secondary" data-action="sample">Try Sundos’s real data</button>
+          </div>
+          <div class="trust-row"><span>No login</span><span>No fake predictions</span><span>Data stays in this browser</span></div>
+        </div>
+
+        <div class="hero-visual" aria-label="Example performance diagnosis">
+          <div class="signal-card signal-card-back"><span class="mono">SIGNAL 03</span><strong>EMOTION ≠ UTILITY</strong></div>
+          <div class="signal-card signal-card-mid"><span class="mono">SIGNAL 02</span><strong>94% DISCOVERY</strong><small>but follower growth stayed flat</small></div>
+          <div class="signal-card signal-card-front">
+            <div class="signal-topline"><span class="mono">STRONGEST REPEATABLE SIGNAL</span><span class="signal-rank">01</span></div>
+            <div class="signal-metric">7.1%</div>
+            <p>Save + share rate on a practical booking carousel.</p>
+            <div class="mini-bars" aria-hidden="true"><i style="--value:92%"></i><i style="--value:70%"></i><i style="--value:37%"></i><i style="--value:18%"></i></div>
+            <div class="signal-verdict"><span>→</span> Scale decision-led utility</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="manifesto section-shell" aria-label="Product principle">
+        <p>Not another caption generator.</p>
+        <h2>Every recommendation shows its work.</h2>
+        <div class="manifesto-grid">
+          <div><span>01</span><strong>Evidence</strong><p>Your posts and metrics. Unknown values stay unknown.</p></div>
+          <div><span>02</span><strong>Interpretation</strong><p>Repeatable patterns, leaks and meaningful contrasts.</p></div>
+          <div><span>03</span><strong>Experiment</strong><p>A creative direction with a measurable pass/fail rule.</p></div>
+        </div>
+      </section>
+
+      <section id="analyzer" class="analyzer section-shell">
+        <div class="section-heading">
+          <div><p class="eyebrow">BUILD THE NEXT TEST</p><h2>Feed the feed.</h2></div>
+          <div class="progress-rail"><span class="active" data-progress="posts">Posts</span><i></i><span data-progress="patterns">Patterns</span><i></i><span data-progress="experiments">Experiments</span></div>
+        </div>
+
+        <div class="context-panel">
+          <div class="field-group"><label for="niche">Your content niche</label><input id="niche" type="text" placeholder="e.g. practical Arabic travel" autocomplete="off" /></div>
+          <div class="field-group field-wide"><label for="audience">Who are you creating for?</label><input id="audience" type="text" placeholder="e.g. MENA travelers who want honest choices and smarter spending" autocomplete="off" /></div>
+          <div class="field-group"><label for="platform">Platform</label><select id="platform"><option>Instagram</option><option>TikTok</option><option>YouTube Shorts</option></select></div>
+        </div>
+
+        <div class="posts-toolbar">
+          <div><h3>Recent posts</h3><p>Add 3–10 posts from the same platform. Blank metrics remain unknown.</p></div>
+          <div class="toolbar-actions"><button class="text-button" data-action="sample">Load real sample</button><button class="button button-small" id="add-post">+ Add post</button></div>
+        </div>
+
+        <div id="post-list" class="post-list" aria-live="polite"></div>
+        <div id="form-message" class="form-message" role="alert" hidden></div>
+        <div class="analyze-bar">
+          <div><span class="mono" id="post-count">0 POSTS READY</span><p>Rates are calculated only when the necessary metric exists.</p></div>
+          <button class="button button-primary button-analyze" id="analyze-button">Find the patterns <span>↗</span></button>
+        </div>
+      </section>
+
+      <section id="results" class="results section-shell" hidden aria-live="polite">
+        <div class="results-header"><p class="eyebrow">YOUR FEED, FORWARD</p><h2 id="diagnosis-title"></h2><p id="diagnosis-summary"></p></div>
+        <div id="evidence-grid" class="evidence-grid"></div>
+        <div class="experiment-heading">
+          <div><p class="eyebrow">THREE RANKED EXPERIMENTS</p><h2>Don’t post more. Learn faster.</h2></div>
+          <button class="text-button" id="edit-data">← Edit the data</button>
+        </div>
+        <div id="experiment-list" class="experiment-list"></div>
+        <aside class="method-card">
+          <div><span class="mono">HOW THIS MVP THINKS</span><h3>Transparent by design.</h3></div>
+          <p>FeedForward compares utility, follow conversion, discovery and watch ratios, then ranks the strongest signal, the biggest leak and the clearest contrast. It uses medians where possible so one viral post does not become the entire strategy. It never predicts virality.</p>
+        </aside>
+      </section>
+
+      <section class="maker-note section-shell">
+        <div><p class="eyebrow">WHY I BUILT IT</p><h2>I had reach. I needed a reason for people to stay.</h2></div>
+        <p>After growing TravelMa3Sundos to 26K followers, I saw that discovery and growth were not the same thing. FeedForward turns the performance workflow I built for my own account into a tool other creators can use—without replacing their judgment or voice.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer section-shell">
+      <div class="brand"><span class="brand-mark">↗</span><span>FeedForward</span></div>
+      <p>Concept, strategy and product by Sundos Gutty.</p>
+      <a href="https://www.instagram.com/travelma3sundos/" target="_blank" rel="noreferrer">@travelma3sundos ↗</a>
+    </footer>
+
+    <template id="post-template">
+      <article class="post-card">
+        <div class="post-card-head"><div><span class="post-number mono">POST 01</span><span class="post-health">Waiting for data</span></div><button class="icon-button remove-post" aria-label="Remove post">×</button></div>
+        <div class="post-primary-grid">
+          <div class="field-group field-title"><label>Topic / title *</label><input data-field="topic" type="text" placeholder="What was the post about?" /></div>
+          <div class="field-group"><label>Format *</label><select data-field="format"><option>Reel</option><option>Carousel</option><option>Static post</option><option>TikTok</option><option>Short</option></select></div>
+          <div class="field-group field-hook"><label>Opening hook</label><input data-field="hook" type="text" placeholder="The first line or cover promise" /></div>
+        </div>
+        <div class="metric-grid">
+          <div class="field-group"><label>Reach / views *</label><input data-field="reach" type="number" min="1" step="1" placeholder="0" /></div>
+          <div class="field-group"><label>Non-follower %</label><div class="input-suffix"><input data-field="nonFollower" type="number" min="0" max="100" step="0.1" placeholder="—" /><span>%</span></div></div>
+          <div class="field-group"><label>Saves</label><input data-field="saves" type="number" min="0" step="1" placeholder="—" /></div>
+          <div class="field-group"><label>Shares</label><input data-field="shares" type="number" min="0" step="1" placeholder="—" /></div>
+          <div class="field-group"><label>Follows</label><input data-field="follows" type="number" min="0" step="1" placeholder="—" /></div>
+          <div class="field-group video-field"><label>Video length</label><div class="input-suffix"><input data-field="videoLength" type="number" min="1" step="0.1" placeholder="—" /><span>sec</span></div></div>
+          <div class="field-group video-field"><label>Avg. watch</label><div class="input-suffix"><input data-field="avgWatch" type="number" min="0" step="0.01" placeholder="—" /><span>sec</span></div></div>
+        </div>
+        <div class="rate-row"><span data-rate="utility">Utility —</span><span data-rate="follow">Follow rate —</span><span data-rate="watch">Watch ratio —</span></div>
+      </article>
+    </template>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
